@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodePocket</title>
+<script>
+// Short links: #<github user>/<site> opens that user's CodePocket site on their own GitHub Pages.
+// Only plain names pass, so a link can never send people anywhere else.
+var m = location.hash.match(/^#([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
+if (m) location.replace("https://" + m[1].toLowerCase() + ".github.io/codepocket-sites/" + m[2] + "/");
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
+         font: 17px/1.5 system-ui, sans-serif; color: #111; background: linear-gradient(160deg, #eaf6ff, #fff6e3); }
+  main { padding: 24px; max-width: 420px; }
+  h1 { font-size: 34px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CodePocket</h1>
+  <p id="msg">Websites, games and apps made with Mira in CodePocket.</p>
+  <noscript>Turn on JavaScript to open this link.</noscript>
+</main>
+<script>
+if (m) document.getElementById("msg").textContent = "Opening…";
+else if (location.hash) document.getElementById("msg").textContent = "This link is not complete. Ask the person who sent it for the full link.";
+</script>
+</body>
+</html>
