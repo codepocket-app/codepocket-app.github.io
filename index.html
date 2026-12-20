@@ -4,19 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CodePocket</title>
-<script>
-// Short links: #<github user>/<site> opens that user's CodePocket site on their own GitHub Pages.
-// Only plain names pass, so a link can never send people anywhere else.
-var m = location.hash.match(/^#([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
-if (m) location.replace("https://" + m[1].toLowerCase() + ".github.io/codepocket-sites/" + m[2] + "/");
-// Another short link opened in the same tab only changes the #part: read it again.
-addEventListener("hashchange", function () { location.reload(); });
-</script>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; text-align: center;
          font: 17px/1.5 system-ui, sans-serif; color: #111; background: linear-gradient(160deg, #eaf6ff, #fff6e3); }
   main { padding: 24px; max-width: 420px; }
   h1 { font-size: 34px; margin: 0 0 8px; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
 </style>
 </head>
 <body>
@@ -26,8 +20,33 @@ addEventListener("hashchange", function () { location.reload(); });
   <noscript>Turn on JavaScript to open this link.</noscript>
 </main>
 <script>
-if (m) document.getElementById("msg").textContent = "Opening…";
-else if (location.hash) document.getElementById("msg").textContent = "This link is not complete. Ask the person who sent it for the full link.";
+// Short links for sites made in CodePocket, which live on each user's own GitHub Pages:
+//   #~<base64url of the GitHub name>/<site>  shows the site here, so the address keeps saying CodePocket
+//   #<GitHub name>/<site>                    (older links) goes to the site
+// Only plain names pass, so a link can never show or open any other website.
+function site(user, name) { return "https://" + user.toLowerCase() + ".github.io/codepocket-sites/" + name + "/"; }
+function open() {
+  var h = location.hash, m, user;
+  if ((m = h.match(/^#~([A-Za-z0-9_-]{1,60})\/([a-z0-9][a-z0-9-]{0,80})\/?$/))) {
+    try { user = atob(m[1].replace(/-/g, "+").replace(/_/g, "/")); } catch (e) { user = ""; }
+    if (/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(user)) {
+      document.title = m[2].replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      var f = document.createElement("iframe");
+      f.src = site(user, m[2]);
+      f.allow = "fullscreen; autoplay; clipboard-write; gamepad; screen-wake-lock";
+      f.title = document.title;
+      document.body.appendChild(f);
+      return;
+    }
+  } else if ((m = h.match(/^#([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([a-z0-9][a-z0-9-]{0,80})\/?$/))) {
+    location.replace(site(m[1], m[2]));
+    return;
+  }
+  if (h) document.getElementById("msg").textContent = "This link is not complete. Ask the person who sent it for the full link.";
+}
+open();
+// Another short link opened in the same tab only changes the #part: read it again.
+addEventListener("hashchange", function () { location.reload(); });
 </script>
 </body>
 </html>
