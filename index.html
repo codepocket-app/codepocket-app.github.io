@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CodePocket</title>
+<title>Luveni</title>
 <style>
   html, body { margin: 0; height: 100%; }
   body { display: grid; place-items: center; text-align: center;
@@ -15,16 +15,16 @@
 </head>
 <body>
 <main>
-  <h1>CodePocket</h1>
-  <p id="msg">Websites, games and apps made with Mira in CodePocket.</p>
+  <h1>Luveni</h1>
+  <p id="msg">Websites, games and apps made with Luveni.</p>
   <noscript>Turn on JavaScript to open this link.</noscript>
 </main>
 <script>
-// Short links for sites made in CodePocket, which live on each user's own GitHub Pages:
-//   #~<base64url of the GitHub name>/<site>  shows the site here, so the address keeps saying CodePocket
+// Short links for sites made in Luveni, which live on each user's own GitHub Pages:
+//   #~<base64url of the GitHub name>/<site>  shows the site here, so the address keeps saying Luveni
 //   #<GitHub name>/<site>                    (older links) goes to the site
 // Only plain names pass, so a link can never show or open any other website.
-function site(user, name) { return "https://" + user.toLowerCase() + ".github.io/codepocket-sites/" + name + "/"; }
+function site(user, name) { return "https://" + user.toLowerCase() + ".github.io/luveni-sites/" + name + "/"; }
 function open() {
   var h = location.hash, m, user;
   if ((m = h.match(/^#~([A-Za-z0-9_-]{1,60})\/([a-z0-9][a-z0-9-]{0,80})\/?$/))) {
